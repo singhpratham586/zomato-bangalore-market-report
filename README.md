@@ -28,7 +28,9 @@ The ₹1,000+ band rates higher (4.03) but only 35% of those outlets take online
 
 ![Zomato Bangalore market report dashboard](dashboard/dashboard.png)
 
-**Open `dashboard/index.html` in any browser.** It is one self-contained page (works offline, about 4.8 MB) with:
+**Public link (GitHub Pages):** https://singhpratham586.github.io/zomato-bangalore-market-report/
+
+**Offline:** open `dashboard/index.html` in any browser. It is one self-contained page (works offline, about 4.8 MB) with:
 
 | Element | What it does |
 |---|---|
@@ -78,6 +80,7 @@ Open **`zomato_analysis.ipynb`** (already executed, with charts inside). Each ch
 zomato.csv                      raw Kaggle file (574 MB, excluded by .gitignore)
 .gitignore                      keeps zomato.csv and Python/Jupyter caches out of git
 zomato_analysis.ipynb           executed notebook: cleaning + analysis + interactive charts
+index.html                      GitHub Pages landing page; opens the dashboard
 README.md                       this file
 pipeline.py                     cleaning + aggregate tables (writes data/ and outputs/summary.json)
 inspect_raw.py                  low-memory chunked inspection of the raw 574 MB file (writes outputs/raw_inspection.json)
