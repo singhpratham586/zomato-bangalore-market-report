@@ -1,0 +1,24 @@
+loaded shape: (51717, 12)
+clean full shape: (51717, 12)
+missing ratings: 10052
+missing cost: 346
+listing types: ['Buffet', 'Cafes', 'Delivery', 'Desserts', 'Dine-out', 'Drinks & nightlife', 'Pubs and bars']
+full rows: 51717 | unique name+address: 12499 | exact full duplicates: 85
+
+online vs offline (restaurant table):
+               restaurants  avg_rating  median_votes  avg_votes
+online_order                                                  
+No                   5897        3.59           8.0     144.74
+Yes                  6602        3.65          52.5     212.98
+
+locations: 93
+cuisines: 107
+
+price bands:
+   price_band  restaurants  avg_rating  rated  pct_online  median_votes
+0  Under 300         3206        3.55   1962       42.55           8.0
+1    300-600         5989        3.55   4392       57.10          20.0
+2   600-1000         2201        3.66   1940       66.02          93.0
+3      1000+         1044        4.03    994       34.96         378.5
+
+KPIs: {'raw_rows': 51717, 'raw_cols': 17, 'full_rows': 51717, 'restaurants': 12499, 'avg_rating': 3.626, 'pct_online': 52.8, 'median_cost': 400.0, 'locations': 93, 'cuisines': 107}

@@ -1,0 +1,6 @@
+# Raw Kaggle download (574 MB) - keep it out of git; the cleaned extracts are in data/
+zomato.csv
+
+# Python / Jupyter caches
+__pycache__/
+.ipynb_checkpoints/

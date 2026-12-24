@@ -1,0 +1,11 @@
+{
+  "raw_rows": 51717,
+  "raw_cols": 17,
+  "full_rows": 51717,
+  "restaurants": 12499,
+  "avg_rating": 3.626,
+  "pct_online": 52.8,
+  "median_cost": 400.0,
+  "locations": 93,
+  "cuisines": 107
+}

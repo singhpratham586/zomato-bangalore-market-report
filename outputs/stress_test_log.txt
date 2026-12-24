@@ -1,0 +1,121 @@
+=== DEDUPE DIFF ===
+restaurants: 12499 12499
+rows with a different rating value: 1161
+unrated in D0 but rated in D1: 187
+rated in D0 but unrated in D1: 0
+rows with a different cost: 265
+D0: rated 9320, avg rating 3.626, pct online 52.8, median cost 400
+D1: rated 9507, avg rating 3.626, pct online 52.6, median cost 400
+
+=== SCENARIOS ===
+                    scenario  rated_restaurants  city_avg  k5b_n  k5b_avg  k5b_rank_rated100  italian_avg  italian_rank_rated50  aff_rank50 non_premium_best_band  italian_in_band_rank30  combo_n  combo_avg
+       D0 current | votes>=0               9320     3.626    267     3.91                  1         3.88                    11           7              600-1000                      10       11       4.15
+      D0 current | votes>=10               7897     3.684    267     3.97                  1         3.91                    11           7              600-1000                       8       11       4.15
+      D0 current | votes>=25               6209     3.752    267     4.05                  1         3.95                    11           7              600-1000                       8       11       4.15
+      D0 current | votes>=50               4803     3.815    267     4.11                  1         4.01                    12           8             Under 300                       8       11       4.33
+     D0 current | votes>=100               3461     3.894    267     4.16                  1         4.10                    11           7             Under 300                       6       11       4.33
+  D1 prefer-rated | votes>=0               9507     3.626    267     3.93                  1         3.88                    11           7              600-1000                      11       11       4.15
+ D1 prefer-rated | votes>=10               8051     3.685    267     3.98                  1         3.90                    11           7              600-1000                      10       11       4.15
+ D1 prefer-rated | votes>=25               6301     3.755    267     4.07                  1         3.95                    12           8              600-1000                      11       11       4.15
+ D1 prefer-rated | votes>=50               4872     3.818    267     4.12                  1         4.01                    13           9             Under 300                      10       11       4.34
+D1 prefer-rated | votes>=100               3503     3.897    267     4.18                  1         4.09                    10           6             Under 300                       5       11       4.34
+
+-- D0 current | votes>=0
+  area: K5B rated 239 | rank among areas with >=50/100/150 rated: 2 1 1 | top area (100+ rated): Koramangala 5th Block (3.91)
+  cuisine: Italian avg 3.88 rank 50+ rated: 11 / 38 affordable | rank affordable: 7
+  affordable top: Steak 4.04; Bbq 3.99; American 3.97; Mexican 3.93; Salad 3.91
+  band avg: {'Under 300': 3.55, '300-600': 3.55, '600-1000': 3.66, '1000+': 4.03} | online %: {'Under 300': 42.5, '300-600': 57.1, '600-1000': 66.0, '1000+': 35.0} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.83)} rank(30+ rated): 10 of 30
+  in-band top: American 4.03 (n=73); Asian 4.01 (n=34); Burger 4.00 (n=94); Steak 3.99 (n=32); Healthy Food 3.98 (n=36)
+  combo K5B+Italian: {'n': 20, 'avg': 4.03} | in 600-1000: 11 outlets, 4.15
+
+-- D0 current | votes>=10
+  area: K5B rated 221 | rank among areas with >=50/100/150 rated: 2 1 1 | top area (100+ rated): Koramangala 5th Block (3.97)
+  cuisine: Italian avg 3.91 rank 50+ rated: 11 / 37 affordable | rank affordable: 7
+  affordable top: Steak 4.07; Bbq 4.06; American 4.02; Mexican 3.98; Salad 3.95
+  band avg: {'Under 300': 3.63, '300-600': 3.61, '600-1000': 3.69, '1000+': 4.06} | online %: {'Under 300': 42.5, '300-600': 57.1, '600-1000': 66.0, '1000+': 35.0} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.85)} rank(30+ rated): 8 of 28
+  in-band top: American 4.07 (n=73); Burger 4.01 (n=94); Asian 4.01 (n=34); Desserts 3.94 (n=141); Mexican 3.94 (n=49)
+  combo K5B+Italian: {'n': 20, 'avg': 4.03} | in 600-1000: 11 outlets, 4.15
+
+-- D0 current | votes>=25
+  area: K5B rated 190 | rank among areas with >=50/100/150 rated: 1 1 1 | top area (100+ rated): Koramangala 5th Block (4.05)
+  cuisine: Italian avg 3.95 rank 50+ rated: 11 / 36 affordable | rank affordable: 7
+  affordable top: Bbq 4.15; Steak 4.09; American 4.05; Mexican 4.02; Continental 3.98
+  band avg: {'Under 300': 3.73, '300-600': 3.66, '600-1000': 3.73, '1000+': 4.09} | online %: {'Under 300': 42.5, '300-600': 57.1, '600-1000': 66.0, '1000+': 35.0} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.87)} rank(30+ rated): 8 of 27
+  in-band top: American 4.08 (n=73); Burger 4.02 (n=94); Desserts 4.01 (n=141); Mexican 3.97 (n=49); Beverages 3.94 (n=154)
+  combo K5B+Italian: {'n': 20, 'avg': 4.18} | in 600-1000: 11 outlets, 4.15
+
+-- D0 current | votes>=50
+  area: K5B rated 165 | rank among areas with >=50/100/150 rated: 1 1 1 | top area (100+ rated): Koramangala 5th Block (4.11)
+  cuisine: Italian avg 4.01 rank 50+ rated: 12 / 35 affordable | rank affordable: 8
+  affordable top: Bbq 4.18; Steak 4.09; American 4.08; Mexican 4.08; Ice Cream 4.04
+  band avg: {'Under 300': 3.82, '300-600': 3.71, '600-1000': 3.78, '1000+': 4.13} | online %: {'Under 300': 42.5, '300-600': 57.1, '600-1000': 66.0, '1000+': 35.0} | best non-premium: Under 300
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.93)} rank(30+ rated): 8 of 22
+  in-band top: American 4.12 (n=73); Desserts 4.06 (n=141); Burger 4.05 (n=94); Mexican 4.04 (n=49); Cafe 4.02 (n=377)
+  combo K5B+Italian: {'n': 20, 'avg': 4.3} | in 600-1000: 11 outlets, 4.33
+
+-- D0 current | votes>=100
+  area: K5B rated 140 | rank among areas with >=50/100/150 rated: 1 1 None | top area (100+ rated): Koramangala 5th Block (4.17)
+  cuisine: Italian avg 4.1 rank 50+ rated: 11 / 32 affordable | rank affordable: 7
+  affordable top: Bbq 4.24; Ice Cream 4.16; Desserts 4.13; Mexican 4.13; Steak 4.10
+  band avg: {'Under 300': 3.91, '300-600': 3.77, '600-1000': 3.84, '1000+': 4.17} | online %: {'Under 300': 42.5, '300-600': 57.1, '600-1000': 66.0, '1000+': 35.0} | best non-premium: Under 300
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(4.01)} rank(30+ rated): 6 of 20
+  in-band top: American 4.15 (n=73); Cafe 4.10 (n=377); Burger 4.09 (n=94); Desserts 4.08 (n=141); Beverages 4.02 (n=154)
+  combo K5B+Italian: {'n': 20, 'avg': 4.36} | in 600-1000: 11 outlets, 4.33
+
+-- D1 prefer-rated | votes>=0
+  area: K5B rated 244 | rank among areas with >=50/100/150 rated: 2 1 1 | top area (100+ rated): Koramangala 5th Block (3.93)
+  cuisine: Italian avg 3.88 rank 50+ rated: 11 / 38 affordable | rank affordable: 7
+  affordable top: Steak 4.05; Bbq 4.00; American 3.96; Mexican 3.94; Salad 3.91
+  band avg: {'Under 300': 3.55, '300-600': 3.55, '600-1000': 3.67, '1000+': 4.03} | online %: {'Under 300': 42.1, '300-600': 57.0, '600-1000': 66.0, '1000+': 34.2} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.84)} rank(30+ rated): 11 of 30
+  in-band top: Burger 4.02 (n=93); Steak 4.00 (n=31); Healthy Food 3.98 (n=36); American 3.97 (n=76); Mexican 3.94 (n=47)
+  combo K5B+Italian: {'n': 20, 'avg': 4.03} | in 600-1000: 11 outlets, 4.15
+
+-- D1 prefer-rated | votes>=10
+  area: K5B rated 225 | rank among areas with >=50/100/150 rated: 2 1 1 | top area (100+ rated): Koramangala 5th Block (3.98)
+  cuisine: Italian avg 3.9 rank 50+ rated: 11 / 36 affordable | rank affordable: 7
+  affordable top: Bbq 4.07; Steak 4.07; American 4.01; Mexican 3.99; Salad 3.95
+  band avg: {'Under 300': 3.63, '300-600': 3.61, '600-1000': 3.69, '1000+': 4.06} | online %: {'Under 300': 42.1, '300-600': 57.0, '600-1000': 66.0, '1000+': 34.2} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.86)} rank(30+ rated): 10 of 29
+  in-band top: American 4.03 (n=76); Burger 4.03 (n=93); Healthy Food 4.01 (n=36); Mexican 3.96 (n=47); Desserts 3.93 (n=143)
+  combo K5B+Italian: {'n': 20, 'avg': 4.03} | in 600-1000: 11 outlets, 4.15
+
+-- D1 prefer-rated | votes>=25
+  area: K5B rated 193 | rank among areas with >=50/100/150 rated: 1 1 1 | top area (100+ rated): Koramangala 5th Block (4.07)
+  cuisine: Italian avg 3.95 rank 50+ rated: 12 / 36 affordable | rank affordable: 8
+  affordable top: Bbq 4.15; Steak 4.08; American 4.04; Mexican 4.02; Continental 3.98
+  band avg: {'Under 300': 3.73, '300-600': 3.66, '600-1000': 3.74, '1000+': 4.09} | online %: {'Under 300': 42.1, '300-600': 57.0, '600-1000': 66.0, '1000+': 34.2} | best non-premium: 600-1000
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.87)} rank(30+ rated): 11 of 28
+  in-band top: Healthy Food 4.04 (n=36); Burger 4.04 (n=93); American 4.04 (n=76); Desserts 4.00 (n=143); Mexican 3.99 (n=47)
+  combo K5B+Italian: {'n': 20, 'avg': 4.18} | in 600-1000: 11 outlets, 4.15
+
+-- D1 prefer-rated | votes>=50
+  area: K5B rated 168 | rank among areas with >=50/100/150 rated: 1 1 1 | top area (100+ rated): Koramangala 5th Block (4.12)
+  cuisine: Italian avg 4.01 rank 50+ rated: 13 / 35 affordable | rank affordable: 9
+  affordable top: Bbq 4.18; Steak 4.09; Mexican 4.09; American 4.07; Ice Cream 4.05
+  band avg: {'Under 300': 3.82, '300-600': 3.71, '600-1000': 3.78, '1000+': 4.13} | online %: {'Under 300': 42.1, '300-600': 57.0, '600-1000': 66.0, '1000+': 34.2} | best non-premium: Under 300
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(3.93)} rank(30+ rated): 10 of 23
+  in-band top: Burger 4.07 (n=93); American 4.06 (n=76); Mexican 4.06 (n=47); Desserts 4.05 (n=143); Cafe 4.02 (n=370)
+  combo K5B+Italian: {'n': 20, 'avg': 4.31} | in 600-1000: 11 outlets, 4.34
+
+-- D1 prefer-rated | votes>=100
+  area: K5B rated 142 | rank among areas with >=50/100/150 rated: 1 1 None | top area (100+ rated): Koramangala 5th Block (4.18)
+  cuisine: Italian avg 4.09 rank 50+ rated: 10 / 32 affordable | rank affordable: 6
+  affordable top: Bbq 4.24; Ice Cream 4.16; Mexican 4.13; Desserts 4.13; Steak 4.10
+  band avg: {'Under 300': 3.91, '300-600': 3.77, '600-1000': 3.85, '1000+': 4.17} | online %: {'Under 300': 42.1, '300-600': 57.0, '600-1000': 66.0, '1000+': 34.2} | best non-premium: Under 300
+  in-band 600-1000: Italian {'n': 229, 'avg': np.float64(4.02)} rank(30+ rated): 5 of 20
+  in-band top: Cafe 4.11 (n=370); Burger 4.10 (n=93); American 4.08 (n=76); Desserts 4.07 (n=143); Italian 4.02 (n=229)
+  combo K5B+Italian: {'n': 20, 'avg': 4.37} | in 600-1000: 11 outlets, 4.34
+
+=== AREA GATE BY RATED OUTLETS ===
+D0 rated>=150 areas: 18 | K5B rank: 1 | top5: [('Koramangala 5th Block', 3.91, 239), ('Indiranagar', 3.78, 436), ('Jayanagar', 3.76, 306), ('Kalyan Nagar', 3.74, 189), ('Malleshwaram', 3.73, 202)]
+D0 rated>=200 areas: 15 | K5B rank: 1 | top5: [('Koramangala 5th Block', 3.91, 239), ('Indiranagar', 3.78, 436), ('Jayanagar', 3.76, 306), ('Malleshwaram', 3.73, 202), ('New BEL Road', 3.64, 220)]
+D0 rated>=250 areas: 11 | K5B rank: None | top5: [('Indiranagar', 3.78, 436), ('Jayanagar', 3.76, 306), ('HSR', 3.64, 517), ('JP Nagar', 3.63, 374), ('Sarjapur Road', 3.61, 251)]
+D1 rated>=150 areas: 18 | K5B rank: 1 | top5: [('Koramangala 5th Block', 3.93, 244), ('Indiranagar', 3.79, 444), ('Jayanagar', 3.77, 312), ('Malleshwaram', 3.73, 204), ('Kalyan Nagar', 3.73, 193)]
+D1 rated>=200 areas: 15 | K5B rank: 1 | top5: [('Koramangala 5th Block', 3.93, 244), ('Indiranagar', 3.79, 444), ('Jayanagar', 3.77, 312), ('Malleshwaram', 3.73, 204), ('HSR', 3.64, 529)]
+D1 rated>=250 areas: 11 | K5B rank: None | top5: [('Indiranagar', 3.79, 444), ('Jayanagar', 3.77, 312), ('HSR', 3.64, 529), ('JP Nagar', 3.64, 388), ('Sarjapur Road', 3.6, 262)]
+
+saved outputs/stress_test.json

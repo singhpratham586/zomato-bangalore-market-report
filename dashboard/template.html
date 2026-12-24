@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zomato Bangalore · Market Report</title>
+<style>
+  :root{
+    --red:#E23744; --red-dark:#B3131F; --red-deep:#8E0E1A;
+    --red-soft:#FDECEE; --red-tint:#FFF6F6; --red-line:#F6C9CD;
+    --ink:#1C1C1C; --muted:#6E6E6E; --card:#FFFFFF; --bg:#FFF7F7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  header{background:linear-gradient(120deg,#E23744 0%,#CB202D 55%,#9E1220 100%);color:#fff;padding:20px 28px 18px}
+  .header-in{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:27px;line-height:1;font-family:"Segoe UI",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  h1{font-size:23px;margin:0;letter-spacing:.2px;font-weight:700}
+  .sub{font-size:13px;opacity:.92;margin-top:3px}
+  .header-meta{font-size:12px;opacity:.93;text-align:right;line-height:1.55}
+  .header-meta b{font-weight:700}
+  .filterbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--red-line);box-shadow:0 2px 12px rgba(179,19,31,.07)}
+  .filter-in{max-width:1400px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .filter-in label{font-size:11px;font-weight:700;color:var(--red-dark);text-transform:uppercase;letter-spacing:.8px}
+  select{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;border:1.5px solid var(--red-line);background:#fff;color:var(--ink);min-width:290px;cursor:pointer}
+  select:focus{outline:2px solid var(--red);outline-offset:1px}
+  .filter-note{font-size:12px;color:var(--muted);margin-left:auto}
+  .btn-red{font:inherit;font-size:13px;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:9px;padding:8px 14px;cursor:pointer;transition:background .15s}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{font:inherit;font-size:13px;font-weight:600;background:#fff;color:var(--red-dark);border:1.5px solid var(--red-line);border-radius:9px;padding:7px 13px;cursor:pointer}
+  .btn-ghost:hover{background:var(--red-soft)}
+  main{max-width:1400px;margin:0 auto;padding:16px 28px 26px}
+  .pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--red-soft);border:1px solid var(--red-line);border-left:6px solid var(--red);border-radius:14px;padding:11px 16px;margin-bottom:14px}
+  .pick .tag{background:var(--red);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.9px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+  .pick .txt{font-size:14px;line-height:1.45}
+  .pick .txt b{color:var(--red-dark)}
+  .pick .btn-red{margin-left:auto}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--red-line);border-top:4px solid var(--red);border-radius:14px;padding:13px 16px 12px;box-shadow:0 4px 14px rgba(179,19,31,.05)}
+  .kpi .label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .kpi .value{font-size:30px;font-weight:800;color:var(--red-dark);line-height:1.15;margin-top:3px;letter-spacing:-.3px}
+  .kpi .ksub{font-size:12px;color:var(--muted);margin-top:2px}
+  .delta{font-weight:700;white-space:nowrap}
+  .delta.pos{color:var(--red-dark)}
+  .delta.neg{color:#7B7B7B}
+  .delta.flat{color:var(--muted);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--red-line);border-radius:16px;padding:13px 16px 6px;box-shadow:0 4px 14px rgba(179,19,31,.05)}
+  .span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .card h3{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+  .card h3 .dot{color:var(--red)}
+  .hint{margin:2px 0 6px;font-size:12px;color:var(--muted);line-height:1.4}
+  .pills{display:inline-flex;background:var(--red-soft);border:1px solid var(--red-line);border-radius:999px;padding:3px;gap:2px}
+  .pills button{font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--red-dark);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .pills button.active{background:var(--red);color:#fff;box-shadow:0 2px 6px rgba(226,55,68,.3)}
+  .plot{width:100%}
+  .foot{font-size:11.5px;color:var(--muted);padding:8px 0 4px;text-align:center;line-height:1.5}
+  .stress{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px dashed var(--red-line);border-radius:14px;padding:11px 16px}
+  .stress .tag{flex:0 0 auto;background:var(--red-soft);color:var(--red-dark);border:1px solid var(--red-line);font-size:10.5px;font-weight:700;letter-spacing:.9px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+  .stress .txt{font-size:12.5px;line-height:1.5;color:#3A3A3A}
+  .stress .txt b{color:var(--red-dark)}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 20px 24px}
+  @media (max-width:1050px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .span7,.span5,.span6{grid-column:span 12}
+    .filter-note{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <div class="logo">z</div>
+      <div>
+        <h1>Zomato Bangalore · Market Report</h1>
+        <div class="sub">Where to open · what cuisine to sell · what price to charge · does online delivery matter?</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <b>51,717</b> Zomato listings → <b>12,499</b> unique restaurants<br>
+      Source: Zomato Bangalore Restaurants (Kaggle) · one row per name + address
+    </div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="filter-in">
+    <label for="locSelect">Location filter</label>
+    <select id="locSelect" aria-label="Filter the whole page by area"></select>
+    <button class="btn-ghost" id="resetBtn" type="button">Reset to all Bengaluru</button>
+    <span class="filter-note">Every card and chart below follows this filter. You can also click a bubble on the map.</span>
+  </div>
+</div>
+
+<main>
+  <section class="pick">
+    <span class="tag">Our pick</span>
+    <span class="txt" id="pickText"></span>
+    <button class="btn-red" id="pickBtn" type="button">Show this area</button>
+  </section>
+
+  <section class="kpis" aria-label="Key numbers">
+    <div class="kpi">
+      <div class="label">Restaurants</div>
+      <div class="value" id="kpiN">—</div>
+      <div class="ksub" id="kpiNSub"></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Average rating</div>
+      <div class="value" id="kpiRating">—</div>
+      <div class="ksub" id="kpiRatingSub"></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Take online orders</div>
+      <div class="value" id="kpiOnline">—</div>
+      <div class="ksub" id="kpiOnlineSub"></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Median cost for two</div>
+      <div class="value" id="kpiCost">—</div>
+      <div class="ksub" id="kpiCostSub"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card span7">
+      <div class="card-head">
+        <div>
+          <h3><span class="dot">●</span> Area opportunity map</h3>
+          <p class="hint">Each bubble is an area with 30+ restaurants. Bubble size = median cost for two. The shaded top-left zone (fewer outlets, higher ratings) is the opportunity zone. <b>Click a bubble to filter the page.</b></p>
+        </div>
+      </div>
+      <div id="scatter" class="plot"></div>
+    </article>
+
+    <article class="card span5">
+      <div class="card-head">
+        <div>
+          <h3><span class="dot">●</span> Cuisine supply and quality</h3>
+          <p class="hint">Bar length = number of outlets · colour and label = average rating.</p>
+        </div>
+        <div class="pills" id="cuisinePills">
+          <button type="button" data-mode="common" class="active">Most common</button>
+          <button type="button" data-mode="rated">Highest rated</button>
+        </div>
+      </div>
+      <div id="cuisine" class="plot"></div>
+    </article>
+
+    <article class="card span6">
+      <div class="card-head">
+        <div>
+          <h3><span class="dot">●</span> Price band vs rating</h3>
+          <p class="hint" id="bandHint">Average rating by cost for two. Rating axis starts at 3.0. Red bar = our price band.</p>
+        </div>
+        <div class="pills" id="bandPills">
+          <button type="button" data-mode="rating" class="active">Avg rating</button>
+          <button type="button" data-mode="count">Outlet count</button>
+        </div>
+      </div>
+      <div id="band" class="plot"></div>
+    </article>
+
+    <article class="card span6">
+      <div class="card-head">
+        <div>
+          <h3><span class="dot">●</span> Do online orders come with better ratings?</h3>
+          <p class="hint">Rating box plot by online ordering. Dashed line = mean. Hover a box for quartiles; average rating and median votes sit above each box.</p>
+        </div>
+      </div>
+      <div id="online" class="plot"></div>
+    </article>
+
+    <div class="foot span6" style="padding-top:0">So the business should: pick a less crowded area with above-city ratings, sell a cuisine that already rates above the city average there, and price inside the band that earns the best rating it can afford.</div>
+    <div class="foot span6" style="padding-top:0">Ratings come from rated restaurants only (9,320 of 12,499). "NEW" and "-" ratings are treated as missing. Cost is the listed approximate cost for two.</div>
+  </section>
+
+  <section class="stress" aria-label="Stress-test note">
+    <span class="tag">Stress test</span>
+    <span class="txt">Citywide in the <b>₹600–1000 band</b> (30+ rated outlets), <b>American (4.03, 73 outlets)</b> and <b>Burger (4.00, 94 outlets)</b> rate higher than <b>Italian (3.83, 229 outlets)</b>. Italian stays our pick because it has the deepest sample in Koramangala 5th Block at this price (11 outlets, 4.15); the area pick holds in all 10 stress-test scenarios. Choose American or Burger if rating comes first.</span>
+  </section>
+</main>
+
+<footer>Interactive dashboard built with Plotly · Zomato red #E23744 · Open the notebook (<b>zomato_analysis.ipynb</b>) for the full cleaning and analysis steps.</footer>
+
+<script>
+/*__PLOTLYJS__*/
+</script>
+<script>
+const PAYLOAD = __PAYLOAD__;
+(function () {
+  'use strict';
+  const D = PAYLOAD;
+  const CITY = D.city;
+  const LOCS = D.locations;
+  const BY = {};
+  LOCS.forEach(function (l) { BY[l.loc] = l; });
+  const BANDS = D.bands;
+  const PICK = D.pick;
+  const inr = new Intl.NumberFormat('en-IN');
+  const el = function (id) { return document.getElementById(id); };
+  const RED = '#E23744', RED_DARK = '#B3131F', RED_SOFT = '#FDECEE', RED_LINE = '#F6C9CD';
+  const GREY = '#9AA0A6';
+  const FONT_FAMILY = '"Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+  const FONT = { family: FONT_FAMILY, size: 12, color: '#3A3A3A' };
+  const GRID = '#F3E1E3';
+  const CONFIG = { displayModeBar: false, responsive: true };
+  const SCALE = [[0, '#FFD9DD'], [0.45, '#F58C95'], [1, '#D92634']];
+  const state = { loc: 'ALL', cuisineMode: 'common', bandMode: 'rating' };
+
+  function hexToRgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(function (v) { return Math.round(v).toString(16).padStart(2, '0'); }).join('');
+  }
+  function redShade(v, lo, hi) {
+    const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+    const a = t < 0.45 ? hexToRgb('#FFD9DD') : hexToRgb('#F58C95');
+    const b = t < 0.45 ? hexToRgb('#F58C95') : hexToRgb('#D92634');
+    const u = t < 0.45 ? t / 0.45 : (t - 0.45) / 0.55;
+    return rgbToHex(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u);
+  }
+
+  function baseLayout(height) {
+    return {
+      height: height, font: FONT, showlegend: false,
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: '#FFFFFF',
+      margin: { l: 10, r: 14, t: 10, b: 10 },
+      hoverlabel: { bgcolor: '#FFFFFF', bordercolor: RED_LINE, font: { family: FONT_FAMILY, size: 12, color: '#1C1C1C' } }
+    };
+  }
+  function cur() { return state.loc === 'ALL' ? CITY : BY[state.loc]; }
+  function fmtCost(v) { return v == null ? '—' : '₹' + inr.format(Math.round(v)); }
+  function fmt2(v) { return v == null ? '—' : Number(v).toFixed(2); }
+  function fmtVotes(v) { return v == null ? '—' : inr.format(Math.round(v)); }
+
+  function deltaHTML(v, refV, unit, digits, money) {
+    if (v == null || refV == null) return '';
+    const d = v - refV;
+    if (Math.abs(d) < Math.pow(10, -digits) / 2) return ' <span class="delta flat">= ' + unit + '</span>';
+    const up = d > 0;
+    const amount = money ? '₹' + inr.format(Math.abs(Math.round(d))) : Math.abs(d).toFixed(digits);
+    return ' <span class="delta ' + (up ? 'pos' : 'neg') + '">' + (up ? '▲' : '▼') + ' ' + amount + ' ' + unit + '</span>';
+  }
+
+  // ------------------------------------------------------------ KPI cards
+  function renderKPIs() {
+    const d = cur(), isAll = state.loc === 'ALL';
+    el('kpiN').textContent = inr.format(d.n);
+    el('kpiRating').textContent = d.avg_rating == null ? '—' : d.avg_rating.toFixed(2);
+    el('kpiOnline').textContent = d.pct_online.toFixed(1) + '%';
+    el('kpiCost').textContent = fmtCost(d.median_cost);
+
+    el('kpiNSub').innerHTML = isAll
+      ? 'one row per name + address'
+      : (d.n / CITY.n * 100).toFixed(1) + '% of all restaurants';
+    el('kpiRatingSub').innerHTML = isAll
+      ? inr.format(d.rated) + ' restaurants have a rating'
+      : 'from ' + inr.format(d.rated) + ' rated' + deltaHTML(d.avg_rating, CITY.avg_rating, 'vs city', 2);
+    el('kpiOnlineSub').innerHTML = isAll
+      ? 'restaurants take online orders'
+      : 'of outlets' + deltaHTML(d.pct_online, CITY.pct_online, 'pts vs city', 1);
+    el('kpiCostSub').innerHTML = isAll
+      ? 'approximate cost for two'
+      : 'for two' + deltaHTML(d.median_cost, CITY.median_cost, 'vs city', 0, true);
+  }
+
+  // ------------------------------------------------------ area scatter
+  function renderScatter() {
+    const gd = el('scatter');
+    const pts = LOCS.filter(function (l) { return l.n >= D.refs.min_scatter && l.avg_rating != null; });
+    const xs = pts.map(function (l) { return l.n; });
+    const ys = pts.map(function (l) { return l.avg_rating; });
+    const sizes = pts.map(function (l) {
+      return Math.max(9, Math.min(40, 8 + 32 * Math.sqrt((l.median_cost || 300) / D.refs.max_cost)));
+    });
+    const hover = '<b>%{text}</b><br>Restaurants: %{customdata[0]}<br>Avg rating: %{y:.2f}<br>Median cost for two: ₹%{customdata[1]}<br>Online orders: %{customdata[2]}%<br>Median votes: %{customdata[3]}<extra></extra>';
+    const traces = [{
+      type: 'scatter', mode: 'markers', x: xs, y: ys, text: pts.map(function (l) { return l.loc; }),
+      customdata: pts.map(function (l) { return [inr.format(l.n), l.median_cost, l.pct_online, fmtVotes(l.median_votes)]; }),
+      marker: {
+        size: sizes, color: ys, colorscale: SCALE, cmin: D.refs.rating_min, cmax: D.refs.rating_max,
+        opacity: 0.92, line: { color: '#FFFFFF', width: 1.5 },
+        colorbar: { title: { text: 'Avg rating', side: 'right', font: { size: 11 } }, thickness: 10, len: 0.7, tickfont: { size: 10 }, outlinewidth: 0, bgcolor: 'rgba(0,0,0,0)' }
+      },
+      hovertemplate: hover
+    }];
+    const sel = state.loc !== 'ALL' ? BY[state.loc] : null;
+    if (sel && sel.n >= D.refs.min_scatter && sel.avg_rating != null) {
+      traces.push({
+        type: 'scatter', mode: 'markers', x: [sel.n], y: [sel.avg_rating], text: [sel.loc],
+        customdata: [[inr.format(sel.n), sel.median_cost, sel.pct_online, fmtVotes(sel.median_votes)]],
+        marker: {
+          size: Math.max(22, Math.min(46, 8 + 32 * Math.sqrt((sel.median_cost || 300) / D.refs.max_cost)) + 7),
+          color: RED_DARK, line: { color: '#FFFFFF', width: 3 }
+        },
+        hovertemplate: hover
+      });
+    }
+    // pick callout (paper coordinates: data-referenced annotations on a log axis
+    // with an explicit range render empty in this Plotly build)
+    const pk = BY[PICK.area];
+    const lx = function (v) { return (Math.log10(v) - Math.log10(D.refs.xmin)) / (Math.log10(D.refs.xmax) - Math.log10(D.refs.xmin)); };
+    const py = function (v) { return (v - D.refs.ymin) / (D.refs.ymax - D.refs.ymin); };
+    const annotations = [{
+      xref: 'paper', yref: 'paper', x: 0.012, y: 0.985,
+      text: 'OPPORTUNITY', showarrow: false, xanchor: 'left', yanchor: 'top',
+      font: { size: 10, color: RED_DARK }, opacity: 0.9
+    }];
+    if (pk && pk.n >= D.refs.min_scatter) {
+      annotations.push({
+        xref: 'paper', yref: 'paper', x: lx(pk.n), y: py(pk.avg_rating), ax: 30, ay: 42,
+        text: '★ Our pick: ' + PICK.area, showarrow: true, arrowhead: 0, arrowcolor: RED_DARK, arrowwidth: 1.5,
+        font: { size: 11, color: RED_DARK }, bgcolor: RED_SOFT, bordercolor: RED_LINE, borderpad: 4
+      });
+    }
+    const layout = Object.assign(baseLayout(432), {
+      margin: { l: 56, r: 10, t: 12, b: 44 },
+      hovermode: 'closest',
+      xaxis: {
+        type: 'log', title: { text: 'Number of restaurants (log scale)', font: { size: 12 } },
+        tickvals: [30, 50, 100, 200, 500, 1000], ticktext: ['30', '50', '100', '200', '500', '1,000'],
+        gridcolor: GRID, zeroline: false, range: [Math.log10(D.refs.xmin), Math.log10(D.refs.xmax)]
+      },
+      yaxis: {
+        title: { text: 'Average rating (out of 5)', font: { size: 12 } },
+        gridcolor: GRID, zeroline: false, range: [D.refs.ymin, D.refs.ymax]
+      },
+      shapes: [
+        { type: 'rect', xref: 'x', yref: 'y', x0: D.refs.xmin, x1: D.refs.count_median, y0: CITY.avg_rating, y1: D.refs.ymax, fillcolor: 'rgba(226,55,68,0.07)', line: { width: 0 }, layer: 'below' },
+        { type: 'line', xref: 'x', yref: 'y', x0: D.refs.count_median, x1: D.refs.count_median, y0: D.refs.ymin, y1: D.refs.ymax, line: { color: '#E9A3AA', width: 1, dash: 'dot' } },
+        { type: 'line', xref: 'x', yref: 'y', x0: D.refs.xmin, x1: D.refs.xmax, y0: CITY.avg_rating, y1: CITY.avg_rating, line: { color: '#E9A3AA', width: 1, dash: 'dot' } }
+      ],
+      annotations: annotations
+    });
+    Plotly.react(gd, traces, layout, CONFIG);
+    if (!gd._bound) {
+      gd._bound = true;
+      gd.on('plotly_click', function (ev) {
+        const p = ev.points && ev.points[0];
+        if (p && p.text && BY[p.text]) refresh(p.text);
+      });
+    }
+  }
+
+  // ------------------------------------------------------ cuisine bars
+  function cuisineList() {
+    const d = cur();
+    let list = d.cuisines.slice();
+    if (state.cuisineMode === 'rated') {
+      list = list.filter(function (c) { return c.n >= D.refs.cuisine_min && c.avg_rating != null; })
+                 .sort(function (a, b) { return b.avg_rating - a.avg_rating || b.n - a.n; })
+                 .slice(0, 12);
+    } else {
+      list = list.sort(function (a, b) { return b.n - a.n || (b.avg_rating || 0) - (a.avg_rating || 0); }).slice(0, 12);
+    }
+    return list.slice().reverse();
+  }
+  function renderCuisine() {
+    const rev = cuisineList();
+    const isRated = state.cuisineMode === 'rated';
+    if (!rev.length) return;
+    const xs = rev.map(function (c) { return c.n; });
+    const trace = {
+      type: 'bar', orientation: 'h',
+      x: xs, y: rev.map(function (c) { return c.cuisine; }),
+      text: rev.map(function (c) { return c.avg_rating == null ? '' : c.avg_rating.toFixed(2) + ' ★'; }),
+      textposition: 'outside', cliponaxis: false,
+      textfont: { size: 11, color: RED_DARK, family: FONT_FAMILY },
+      marker: {
+        color: rev.map(function (c) {
+          return redShade(c.avg_rating == null ? D.refs.cuisine_rmin : c.avg_rating, D.refs.cuisine_rmin, D.refs.cuisine_rmax);
+        }),
+        line: { color: '#FFFFFF', width: 1 }
+      },
+      customdata: rev.map(function (c) { return [fmt2(c.avg_rating), c.rated, fmtCost(c.median_cost)]; }),
+      hovertemplate: '<b>%{y}</b><br>Outlets: %{x}<br>Avg rating: %{customdata[0]}<br>Rated outlets: %{customdata[1]}<br>Median cost for two: %{customdata[2]}<extra></extra>'
+    };
+    const maxX = Math.max.apply(null, xs);
+    const layout = Object.assign(baseLayout(432), {
+      margin: { l: 118, r: 52, t: 8, b: 38 },
+      xaxis: {
+        title: { text: isRated ? 'Number of outlets (bar = supply, sorted by rating)' : 'Number of restaurants', font: { size: 12 } },
+        gridcolor: GRID, zeroline: false, range: [0, maxX * 1.22 + 1]
+      },
+      yaxis: { gridcolor: 'rgba(0,0,0,0)', zeroline: false, tickfont: { size: 12, color: '#2B2B2B' }, automargin: false }
+    });
+    Plotly.react(el('cuisine'), [trace], layout, CONFIG);
+  }
+
+  // ------------------------------------------------------ price bands
+  function bandLabel(b) {
+    if (b === PICK.band) return '<b>' + b + ' ★</b>';
+    return b;
+  }
+  function renderBand() {
+    const d = cur();
+    const list = d.bands;
+    const isRating = state.bandMode === 'rating';
+    const vals = list.map(function (b) { return isRating ? b.avg_rating : b.n; });
+    const colors = list.map(function (b) { return b.band === PICK.band ? RED : '#FFC4CA'; });
+    const text = isRating
+      ? list.map(function (b) { return b.avg_rating == null ? '' : b.avg_rating.toFixed(2); })
+      : list.map(function (b) { return b.n === 0 ? '' : ((b.n / d.n * 100).toFixed(1) + '%'); });
+    const trace = {
+      type: 'bar',
+      x: list.map(function (b) { return b.band; }), y: vals,
+      text: text, textposition: 'outside', cliponaxis: false,
+      textfont: { size: 11.5, color: RED_DARK, family: FONT_FAMILY },
+      marker: { color: colors, line: { color: '#FFFFFF', width: 1.5 } },
+      customdata: list.map(function (b) { return [b.n, fmt2(b.avg_rating), b.pct_online == null ? '—' : b.pct_online + '%', fmtVotes(b.median_votes)]; }),
+      hovertemplate: '<b>₹%{x} for two</b><br>Restaurants: %{customdata[0]}<br>Avg rating: %{customdata[1]}<br>Online orders: %{customdata[2]}<br>Median votes: %{customdata[3]}<extra></extra>'
+    };
+    const maxN = Math.max.apply(null, list.map(function (b) { return b.n; })) || 1;
+    const shapes = [], anns = [];
+    if (isRating) {
+      shapes.push({ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: CITY.avg_rating, y1: CITY.avg_rating, line: { color: '#9A6B70', width: 1.2, dash: 'dash' } });
+      anns.push({ xref: 'paper', x: 1, y: CITY.avg_rating, yref: 'y', text: 'city avg ' + CITY.avg_rating.toFixed(2), showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { size: 10, color: '#7A565A' } });
+    }
+    const layout = Object.assign(baseLayout(340), {
+      margin: { l: 52, r: 14, t: 26, b: 40 },
+      xaxis: { type: 'category', categoryorder: 'array', categoryarray: BANDS, tickvals: BANDS, ticktext: BANDS.map(bandLabel), tickfont: { size: 12 }, gridcolor: 'rgba(0,0,0,0)' },
+      yaxis: {
+        title: { text: isRating ? 'Average rating' : 'Number of restaurants', font: { size: 12 } },
+        gridcolor: GRID, zeroline: false,
+        range: isRating ? [3.0, 4.35] : [0, maxN * 1.2]
+      },
+      shapes: shapes, annotations: anns
+    });
+    Plotly.react(el('band'), [trace], layout, CONFIG);
+  }
+
+  // ------------------------------------------------------ online box plot
+  function boxTrace(g, name, color, fill) {
+    return {
+      type: 'box', name: name, y: g.ratings, x: new Array(g.ratings.length).fill(0),
+      marker: { color: color, size: 3 }, fillcolor: fill, line: { color: color, width: 1.7 },
+      boxpoints: false, boxmean: true, width: 0.45, whiskerwidth: 0.6
+    };
+  }
+  function renderOnline() {
+    const d = cur();
+    const yes = d.online.Yes, no = d.online.No;
+    const traces = [
+      boxTrace(yes, 'Takes online orders', RED, 'rgba(226,55,68,0.16)'),
+      boxTrace(no, 'No online orders', GREY, 'rgba(154,160,166,0.16)')
+    ];
+    traces[1].y = no.ratings; traces[1].x = new Array(no.ratings.length).fill(1);
+    const layout = Object.assign(baseLayout(340), {
+      margin: { l: 52, r: 14, t: 40, b: 22 },
+      xaxis: { type: 'category', categoryorder: 'array', categoryarray: [0, 1], tickvals: [0, 1], ticktext: ['Takes online orders', 'No online orders'], tickfont: { size: 12 }, range: [-0.6, 1.6], gridcolor: 'rgba(0,0,0,0)' },
+      yaxis: { title: { text: 'Rating (out of 5)', font: { size: 12 } }, gridcolor: GRID, zeroline: false, range: [2.4, 5.0] },
+      annotations: [
+        { x: 0, y: 1.03, xref: 'x', yref: 'paper', xanchor: 'center', yanchor: 'bottom', showarrow: false,
+          text: '<b>' + fmt2(yes.avg_rating) + '</b> avg · ' + fmtVotes(yes.median_votes) + ' median votes',
+          font: { size: 11, color: RED_DARK } },
+        { x: 1, y: 1.03, xref: 'x', yref: 'paper', xanchor: 'center', yanchor: 'bottom', showarrow: false,
+          text: '<b>' + fmt2(no.avg_rating) + '</b> avg · ' + fmtVotes(no.median_votes) + ' median votes',
+          font: { size: 11, color: '#5F6368' } }
+      ]
+    });
+    Plotly.react(el('online'), traces, layout, CONFIG);
+  }
+
+  // ------------------------------------------------------ pick banner & controls
+  function renderPick() {
+    el('pickText').innerHTML = 'Open in <b>' + PICK.area + '</b> · sell <b>' + PICK.cuisine + '</b> · price <b>₹' + PICK.band.replace('-', '–') + ' for two</b>' +
+      ' <span style="color:#6E6E6E">(area avg rating ' + fmt2(BY[PICK.area] ? BY[PICK.area].avg_rating : null) + ' vs city ' + fmt2(CITY.avg_rating) + ')</span>';
+    el('pickBtn').textContent = state.loc === PICK.area ? 'Showing this area ✓' : 'Show this area';
+  }
+  function refresh(loc) {
+    if (loc !== undefined) state.loc = loc;
+    el('locSelect').value = state.loc;
+    renderKPIs();
+    renderScatter();
+    renderCuisine();
+    renderBand();
+    renderOnline();
+    renderPick();
+  }
+  function initControls() {
+    const sel = el('locSelect');
+    const opts = ['<option value="ALL">All Bengaluru (' + inr.format(CITY.n) + ' restaurants)</option>'];
+    LOCS.slice().sort(function (a, b) { return a.loc.localeCompare(b.loc); }).forEach(function (l) {
+      opts.push('<option value="' + l.loc.replace(/"/g, '&quot;') + '">' + l.loc + ' (' + l.n + ')</option>');
+    });
+    sel.innerHTML = opts.join('');
+    sel.addEventListener('change', function () { refresh(sel.value); });
+    el('resetBtn').addEventListener('click', function () { refresh('ALL'); });
+    el('pickBtn').addEventListener('click', function () { refresh(PICK.area); });
+    document.querySelectorAll('#cuisinePills button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#cuisinePills button').forEach(function (x) { x.classList.toggle('active', x === b); });
+        state.cuisineMode = b.dataset.mode;
+        renderCuisine();
+      });
+    });
+    document.querySelectorAll('#bandPills button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#bandPills button').forEach(function (x) { x.classList.toggle('active', x === b); });
+        state.bandMode = b.dataset.mode;
+        renderBand();
+      });
+    });
+  }
+  initControls();
+  let startLoc = 'ALL';
+  try {
+    const q = new URLSearchParams(window.location.search).get('area');
+    if (q && BY[q]) startLoc = q;
+  } catch (e) { /* ignore */ }
+  refresh(startLoc);
+})();
+</script>
+</body>
+</html>

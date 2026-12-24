@@ -1,0 +1,696 @@
+{
+  "scenarios": [
+    {
+      "scenario": "D0 current | votes>=0",
+      "min_votes": 0,
+      "rated_restaurants": 9320,
+      "city_avg": 3.626,
+      "k5b_n": 267,
+      "k5b_rated": 239,
+      "k5b_avg": 3.91,
+      "k5b_rank_rated50": 2,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 28,
+      "top_area_rated100": "Koramangala 5th Block (3.91)",
+      "italian_n": 552,
+      "italian_rated": 501,
+      "italian_avg": 3.88,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 8,
+      "aff_n50": 38,
+      "aff_rank50": 7,
+      "aff_rank100": 5,
+      "top_aff_rated50": "Steak 4.04; Bbq 3.99; American 3.97; Mexican 3.93; Salad 3.91",
+      "band_avg": {
+        "Under 300": 3.55,
+        "300-600": 3.55,
+        "600-1000": 3.66,
+        "1000+": 4.03
+      },
+      "band_online": {
+        "Under 300": 42.5,
+        "300-600": 57.1,
+        "600-1000": 66.0,
+        "1000+": 35.0
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.83
+      },
+      "italian_in_band_rank30": 10,
+      "in_band_cuisines_rated30": 30,
+      "top_in_band_rated30": "American 4.03 (n=73); Asian 4.01 (n=34); Burger 4.00 (n=94); Steak 3.99 (n=32); Healthy Food 3.98 (n=36)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.03
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D0 current | votes>=10",
+      "min_votes": 10,
+      "rated_restaurants": 7897,
+      "city_avg": 3.684,
+      "k5b_n": 267,
+      "k5b_rated": 221,
+      "k5b_avg": 3.97,
+      "k5b_rank_rated50": 2,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 24,
+      "top_area_rated100": "Koramangala 5th Block (3.97)",
+      "italian_n": 552,
+      "italian_rated": 479,
+      "italian_avg": 3.91,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 7,
+      "aff_n50": 37,
+      "aff_rank50": 7,
+      "aff_rank100": 5,
+      "top_aff_rated50": "Steak 4.07; Bbq 4.06; American 4.02; Mexican 3.98; Salad 3.95",
+      "band_avg": {
+        "Under 300": 3.63,
+        "300-600": 3.61,
+        "600-1000": 3.69,
+        "1000+": 4.06
+      },
+      "band_online": {
+        "Under 300": 42.5,
+        "300-600": 57.1,
+        "600-1000": 66.0,
+        "1000+": 35.0
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.85
+      },
+      "italian_in_band_rank30": 8,
+      "in_band_cuisines_rated30": 28,
+      "top_in_band_rated30": "American 4.07 (n=73); Burger 4.01 (n=94); Asian 4.01 (n=34); Desserts 3.94 (n=141); Mexican 3.94 (n=49)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.03
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D0 current | votes>=25",
+      "min_votes": 25,
+      "rated_restaurants": 6209,
+      "city_avg": 3.752,
+      "k5b_n": 267,
+      "k5b_rated": 190,
+      "k5b_avg": 4.05,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 20,
+      "top_area_rated100": "Koramangala 5th Block (4.05)",
+      "italian_n": 552,
+      "italian_rated": 436,
+      "italian_avg": 3.95,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 7,
+      "aff_n50": 36,
+      "aff_rank50": 7,
+      "aff_rank100": 5,
+      "top_aff_rated50": "Bbq 4.15; Steak 4.09; American 4.05; Mexican 4.02; Continental 3.98",
+      "band_avg": {
+        "Under 300": 3.73,
+        "300-600": 3.66,
+        "600-1000": 3.73,
+        "1000+": 4.09
+      },
+      "band_online": {
+        "Under 300": 42.5,
+        "300-600": 57.1,
+        "600-1000": 66.0,
+        "1000+": 35.0
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.87
+      },
+      "italian_in_band_rank30": 8,
+      "in_band_cuisines_rated30": 27,
+      "top_in_band_rated30": "American 4.08 (n=73); Burger 4.02 (n=94); Desserts 4.01 (n=141); Mexican 3.97 (n=49); Beverages 3.94 (n=154)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.18
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D0 current | votes>=50",
+      "min_votes": 50,
+      "rated_restaurants": 4803,
+      "city_avg": 3.815,
+      "k5b_n": 267,
+      "k5b_rated": 165,
+      "k5b_avg": 4.11,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 16,
+      "top_area_rated100": "Koramangala 5th Block (4.11)",
+      "italian_n": 552,
+      "italian_rated": 387,
+      "italian_avg": 4.01,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 12,
+      "italian_rank_rated100": 7,
+      "aff_n50": 35,
+      "aff_rank50": 8,
+      "aff_rank100": 5,
+      "top_aff_rated50": "Bbq 4.18; Steak 4.09; American 4.08; Mexican 4.08; Ice Cream 4.04",
+      "band_avg": {
+        "Under 300": 3.82,
+        "300-600": 3.71,
+        "600-1000": 3.78,
+        "1000+": 4.13
+      },
+      "band_online": {
+        "Under 300": 42.5,
+        "300-600": 57.1,
+        "600-1000": 66.0,
+        "1000+": 35.0
+      },
+      "non_premium_best_band": "Under 300",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.93
+      },
+      "italian_in_band_rank30": 8,
+      "in_band_cuisines_rated30": 22,
+      "top_in_band_rated30": "American 4.12 (n=73); Desserts 4.06 (n=141); Burger 4.05 (n=94); Mexican 4.04 (n=49); Cafe 4.02 (n=377)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.3
+      },
+      "combo_n": 11,
+      "combo_avg": 4.33
+    },
+    {
+      "scenario": "D0 current | votes>=100",
+      "min_votes": 100,
+      "rated_restaurants": 3461,
+      "city_avg": 3.894,
+      "k5b_n": 267,
+      "k5b_rated": 140,
+      "k5b_avg": 4.16,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": null,
+      "areas_rated100": 10,
+      "top_area_rated100": "Koramangala 5th Block (4.17)",
+      "italian_n": 552,
+      "italian_rated": 323,
+      "italian_avg": 4.1,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 5,
+      "aff_n50": 32,
+      "aff_rank50": 7,
+      "aff_rank100": 4,
+      "top_aff_rated50": "Bbq 4.24; Ice Cream 4.16; Desserts 4.13; Mexican 4.13; Steak 4.10",
+      "band_avg": {
+        "Under 300": 3.91,
+        "300-600": 3.77,
+        "600-1000": 3.84,
+        "1000+": 4.17
+      },
+      "band_online": {
+        "Under 300": 42.5,
+        "300-600": 57.1,
+        "600-1000": 66.0,
+        "1000+": 35.0
+      },
+      "non_premium_best_band": "Under 300",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 4.01
+      },
+      "italian_in_band_rank30": 6,
+      "in_band_cuisines_rated30": 20,
+      "top_in_band_rated30": "American 4.15 (n=73); Cafe 4.10 (n=377); Burger 4.09 (n=94); Desserts 4.08 (n=141); Beverages 4.02 (n=154)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.36
+      },
+      "combo_n": 11,
+      "combo_avg": 4.33
+    },
+    {
+      "scenario": "D1 prefer-rated | votes>=0",
+      "min_votes": 0,
+      "rated_restaurants": 9507,
+      "city_avg": 3.626,
+      "k5b_n": 267,
+      "k5b_rated": 244,
+      "k5b_avg": 3.93,
+      "k5b_rank_rated50": 2,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 28,
+      "top_area_rated100": "Koramangala 5th Block (3.93)",
+      "italian_n": 559,
+      "italian_rated": 516,
+      "italian_avg": 3.88,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 9,
+      "aff_n50": 38,
+      "aff_rank50": 7,
+      "aff_rank100": 6,
+      "top_aff_rated50": "Steak 4.05; Bbq 4.00; American 3.96; Mexican 3.94; Salad 3.91",
+      "band_avg": {
+        "Under 300": 3.55,
+        "300-600": 3.55,
+        "600-1000": 3.67,
+        "1000+": 4.03
+      },
+      "band_online": {
+        "Under 300": 42.1,
+        "300-600": 57.0,
+        "600-1000": 66.0,
+        "1000+": 34.2
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.84
+      },
+      "italian_in_band_rank30": 11,
+      "in_band_cuisines_rated30": 30,
+      "top_in_band_rated30": "Burger 4.02 (n=93); Steak 4.00 (n=31); Healthy Food 3.98 (n=36); American 3.97 (n=76); Mexican 3.94 (n=47)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.03
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D1 prefer-rated | votes>=10",
+      "min_votes": 10,
+      "rated_restaurants": 8051,
+      "city_avg": 3.685,
+      "k5b_n": 267,
+      "k5b_rated": 225,
+      "k5b_avg": 3.98,
+      "k5b_rank_rated50": 2,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 24,
+      "top_area_rated100": "Koramangala 5th Block (3.98)",
+      "italian_n": 559,
+      "italian_rated": 496,
+      "italian_avg": 3.9,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 11,
+      "italian_rank_rated100": 8,
+      "aff_n50": 36,
+      "aff_rank50": 7,
+      "aff_rank100": 5,
+      "top_aff_rated50": "Bbq 4.07; Steak 4.07; American 4.01; Mexican 3.99; Salad 3.95",
+      "band_avg": {
+        "Under 300": 3.63,
+        "300-600": 3.61,
+        "600-1000": 3.69,
+        "1000+": 4.06
+      },
+      "band_online": {
+        "Under 300": 42.1,
+        "300-600": 57.0,
+        "600-1000": 66.0,
+        "1000+": 34.2
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.86
+      },
+      "italian_in_band_rank30": 10,
+      "in_band_cuisines_rated30": 29,
+      "top_in_band_rated30": "American 4.03 (n=76); Burger 4.03 (n=93); Healthy Food 4.01 (n=36); Mexican 3.96 (n=47); Desserts 3.93 (n=143)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.03
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D1 prefer-rated | votes>=25",
+      "min_votes": 25,
+      "rated_restaurants": 6301,
+      "city_avg": 3.755,
+      "k5b_n": 267,
+      "k5b_rated": 193,
+      "k5b_avg": 4.07,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 20,
+      "top_area_rated100": "Koramangala 5th Block (4.07)",
+      "italian_n": 559,
+      "italian_rated": 446,
+      "italian_avg": 3.95,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 12,
+      "italian_rank_rated100": 8,
+      "aff_n50": 36,
+      "aff_rank50": 8,
+      "aff_rank100": 6,
+      "top_aff_rated50": "Bbq 4.15; Steak 4.08; American 4.04; Mexican 4.02; Continental 3.98",
+      "band_avg": {
+        "Under 300": 3.73,
+        "300-600": 3.66,
+        "600-1000": 3.74,
+        "1000+": 4.09
+      },
+      "band_online": {
+        "Under 300": 42.1,
+        "300-600": 57.0,
+        "600-1000": 66.0,
+        "1000+": 34.2
+      },
+      "non_premium_best_band": "600-1000",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.87
+      },
+      "italian_in_band_rank30": 11,
+      "in_band_cuisines_rated30": 28,
+      "top_in_band_rated30": "Healthy Food 4.04 (n=36); Burger 4.04 (n=93); American 4.04 (n=76); Desserts 4.00 (n=143); Mexican 3.99 (n=47)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.18
+      },
+      "combo_n": 11,
+      "combo_avg": 4.15
+    },
+    {
+      "scenario": "D1 prefer-rated | votes>=50",
+      "min_votes": 50,
+      "rated_restaurants": 4872,
+      "city_avg": 3.818,
+      "k5b_n": 267,
+      "k5b_rated": 168,
+      "k5b_avg": 4.12,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": 1,
+      "areas_rated100": 16,
+      "top_area_rated100": "Koramangala 5th Block (4.12)",
+      "italian_n": 559,
+      "italian_rated": 398,
+      "italian_avg": 4.01,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 13,
+      "italian_rank_rated100": 8,
+      "aff_n50": 35,
+      "aff_rank50": 9,
+      "aff_rank100": 6,
+      "top_aff_rated50": "Bbq 4.18; Steak 4.09; Mexican 4.09; American 4.07; Ice Cream 4.05",
+      "band_avg": {
+        "Under 300": 3.82,
+        "300-600": 3.71,
+        "600-1000": 3.78,
+        "1000+": 4.13
+      },
+      "band_online": {
+        "Under 300": 42.1,
+        "300-600": 57.0,
+        "600-1000": 66.0,
+        "1000+": 34.2
+      },
+      "non_premium_best_band": "Under 300",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 3.93
+      },
+      "italian_in_band_rank30": 10,
+      "in_band_cuisines_rated30": 23,
+      "top_in_band_rated30": "Burger 4.07 (n=93); American 4.06 (n=76); Mexican 4.06 (n=47); Desserts 4.05 (n=143); Cafe 4.02 (n=370)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.31
+      },
+      "combo_n": 11,
+      "combo_avg": 4.34
+    },
+    {
+      "scenario": "D1 prefer-rated | votes>=100",
+      "min_votes": 100,
+      "rated_restaurants": 3503,
+      "city_avg": 3.897,
+      "k5b_n": 267,
+      "k5b_rated": 142,
+      "k5b_avg": 4.18,
+      "k5b_rank_rated50": 1,
+      "k5b_rank_rated100": 1,
+      "k5b_rank_rated150": null,
+      "areas_rated100": 10,
+      "top_area_rated100": "Koramangala 5th Block (4.18)",
+      "italian_n": 559,
+      "italian_rated": 331,
+      "italian_avg": 4.09,
+      "italian_cost": 700.0,
+      "italian_rank_rated50": 10,
+      "italian_rank_rated100": 5,
+      "aff_n50": 32,
+      "aff_rank50": 6,
+      "aff_rank100": 3,
+      "top_aff_rated50": "Bbq 4.24; Ice Cream 4.16; Mexican 4.13; Desserts 4.13; Steak 4.10",
+      "band_avg": {
+        "Under 300": 3.91,
+        "300-600": 3.77,
+        "600-1000": 3.85,
+        "1000+": 4.17
+      },
+      "band_online": {
+        "Under 300": 42.1,
+        "300-600": 57.0,
+        "600-1000": 66.0,
+        "1000+": 34.2
+      },
+      "non_premium_best_band": "Under 300",
+      "italian_in_band": {
+        "n": 229,
+        "avg": 4.02
+      },
+      "italian_in_band_rank30": 5,
+      "in_band_cuisines_rated30": 20,
+      "top_in_band_rated30": "Cafe 4.11 (n=370); Burger 4.10 (n=93); American 4.08 (n=76); Desserts 4.07 (n=143); Italian 4.02 (n=229)",
+      "k5b_italian": {
+        "n": 20,
+        "avg": 4.37
+      },
+      "combo_n": 11,
+      "combo_avg": 4.34
+    }
+  ],
+  "area_gate": {
+    "D0": {
+      "rated>=150": {
+        "areas": 18,
+        "k5b_rank": 1,
+        "top5": [
+          [
+            "Koramangala 5th Block",
+            3.91,
+            239
+          ],
+          [
+            "Indiranagar",
+            3.78,
+            436
+          ],
+          [
+            "Jayanagar",
+            3.76,
+            306
+          ],
+          [
+            "Kalyan Nagar",
+            3.74,
+            189
+          ],
+          [
+            "Malleshwaram",
+            3.73,
+            202
+          ]
+        ]
+      },
+      "rated>=200": {
+        "areas": 15,
+        "k5b_rank": 1,
+        "top5": [
+          [
+            "Koramangala 5th Block",
+            3.91,
+            239
+          ],
+          [
+            "Indiranagar",
+            3.78,
+            436
+          ],
+          [
+            "Jayanagar",
+            3.76,
+            306
+          ],
+          [
+            "Malleshwaram",
+            3.73,
+            202
+          ],
+          [
+            "New BEL Road",
+            3.64,
+            220
+          ]
+        ]
+      },
+      "rated>=250": {
+        "areas": 11,
+        "k5b_rank": null,
+        "top5": [
+          [
+            "Indiranagar",
+            3.78,
+            436
+          ],
+          [
+            "Jayanagar",
+            3.76,
+            306
+          ],
+          [
+            "HSR",
+            3.64,
+            517
+          ],
+          [
+            "JP Nagar",
+            3.63,
+            374
+          ],
+          [
+            "Sarjapur Road",
+            3.61,
+            251
+          ]
+        ]
+      }
+    },
+    "D1": {
+      "rated>=150": {
+        "areas": 18,
+        "k5b_rank": 1,
+        "top5": [
+          [
+            "Koramangala 5th Block",
+            3.93,
+            244
+          ],
+          [
+            "Indiranagar",
+            3.79,
+            444
+          ],
+          [
+            "Jayanagar",
+            3.77,
+            312
+          ],
+          [
+            "Malleshwaram",
+            3.73,
+            204
+          ],
+          [
+            "Kalyan Nagar",
+            3.73,
+            193
+          ]
+        ]
+      },
+      "rated>=200": {
+        "areas": 15,
+        "k5b_rank": 1,
+        "top5": [
+          [
+            "Koramangala 5th Block",
+            3.93,
+            244
+          ],
+          [
+            "Indiranagar",
+            3.79,
+            444
+          ],
+          [
+            "Jayanagar",
+            3.77,
+            312
+          ],
+          [
+            "Malleshwaram",
+            3.73,
+            204
+          ],
+          [
+            "HSR",
+            3.64,
+            529
+          ]
+        ]
+      },
+      "rated>=250": {
+        "areas": 11,
+        "k5b_rank": null,
+        "top5": [
+          [
+            "Indiranagar",
+            3.79,
+            444
+          ],
+          [
+            "Jayanagar",
+            3.77,
+            312
+          ],
+          [
+            "HSR",
+            3.64,
+            529
+          ],
+          [
+            "JP Nagar",
+            3.64,
+            388
+          ],
+          [
+            "Sarjapur Road",
+            3.6,
+            262
+          ]
+        ]
+      }
+    }
+  }
+}
