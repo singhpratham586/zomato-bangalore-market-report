@@ -1,0 +1,7 @@
+# Python packages for pipeline.py, stress_test.py, build_dashboard.py,
+# build_notebook.py and zomato_analysis.ipynb (tested with Python 3.13)
+pandas>=3.1
+numpy>=2.5
+plotly>=7.3
+jupyter>=1.1
+nbconvert>=7.18
